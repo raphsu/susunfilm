@@ -7,6 +7,9 @@
 import { readFileSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+// Node 22 可直接載入 .ts；這兩個檔案只用 import type，不碰 import.meta.env
+import { learnHome, learnStart, lessons } from '../src/content/learn.ts'
+import { learnRoutes } from '../src/lib/learn.ts'
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -32,6 +35,7 @@ export function routes() {
     ...projects.map(e => ({ p: `/projects/${e.slug}`, pri: '0.7', freq: 'monthly' })),
     { p: '/journal', pri: '0.7', freq: 'weekly' },
     ...journal.map(e => ({ p: `/journal/${e.slug}`, pri: '0.6', freq: 'monthly' })),
+    ...learnRoutes({ home: learnHome, start: learnStart, lessons }).map(p => ({ p, pri: '0.6', freq: 'monthly' })),
     { p: '/collaboration', pri: '0.7', freq: 'monthly' },
     { p: '/contact', pri: '0.6', freq: 'yearly' },
   ]
