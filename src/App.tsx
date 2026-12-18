@@ -10,6 +10,9 @@ import Journal from './pages/Journal'
 import JournalDetail from './pages/JournalDetail'
 import Collaboration from './pages/Collaboration'
 import Contact from './pages/Contact'
+import Learn from './pages/Learn'
+import LearnStart from './pages/LearnStart'
+import LessonDetail from './pages/LessonDetail'
 import NotFound from './pages/NotFound'
 import Styleguide from './pages/Styleguide'
 
@@ -29,6 +32,9 @@ export function AppRoutes() {
         <Route path="projects/:slug" element={<ProjectDetail />} />
         <Route path="journal" element={<Journal />} />
         <Route path="journal/:slug" element={<JournalDetail />} />
+        <Route path="learn" element={<Learn />} />
+        <Route path="learn/start" element={<LearnStart />} />
+        <Route path="learn/:slug" element={<LessonDetail />} />
         <Route path="collaboration" element={<Collaboration />} />
         <Route path="contact" element={<Contact />} />
         <Route path="*" element={<NotFound />} />

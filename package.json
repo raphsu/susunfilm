@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "sitemap": "node scripts/sitemap.mjs",
     "images": "python3 scripts/images.py",
-    "serve": "node scripts/serve-dist.mjs"
+    "serve": "node scripts/serve-dist.mjs",
+    "test": "node --test scripts/*.test.mjs"
   },
   "dependencies": {
     "react": "^19.1.0",
