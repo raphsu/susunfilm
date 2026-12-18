@@ -42,6 +42,7 @@ export const site = {
     { zh: '品牌故事', en: 'STORY', to: '/story' },
     { zh: '作品', en: 'PROJECTS', to: '/projects' },
     { zh: '日常誌', en: 'JOURNAL', to: '/journal' },
+    { zh: '學習', en: 'LEARN', to: '/learn' },
     { zh: '一起做過的事', en: 'COLLABORATION', to: '/collaboration' },
     { zh: '聯絡', en: 'CONTACT', to: '/contact' },
   ],
