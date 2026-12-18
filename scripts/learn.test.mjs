@@ -88,3 +88,47 @@ describe('learnRoutes', () => {
     )
   })
 })
+
+// ───── 資料完整性：讀真實的 src/content/learn.ts ─────
+const data = await import('../src/content/learn.ts')
+
+describe('學習區資料完整性', () => {
+  const { learnTracks, lessons, learnHome, learnStart } = data
+
+  test('有三條路徑，且每條路徑至少有一課', () => {
+    assert.deepEqual(learnTracks.map(t => t.id), ['photo', 'edit', 'ai-edit'])
+    for (const t of learnTracks) {
+      assert.ok(lessons.some(l => l.track === t.id), `路徑 ${t.id} 沒有任何課`)
+    }
+  })
+  test('課程 slug 不重複，且不是 start', () => {
+    const slugs = lessons.map(l => l.slug)
+    assert.equal(new Set(slugs).size, slugs.length)
+    assert.ok(!slugs.includes('start'))
+  })
+  test('同一條路徑內 order 不重複，且每課的 track 都存在', () => {
+    const ids = new Set(learnTracks.map(t => t.id))
+    const seen = new Set()
+    for (const l of lessons) {
+      assert.ok(ids.has(l.track), `${l.slug} 的 track ${l.track} 不存在`)
+      const key = `${l.track}:${l.order}`
+      assert.ok(!seen.has(key), `${key} 重複`)
+      seen.add(key)
+    }
+  })
+  test('新手起點頁的每個步驟都指向存在的課', () => {
+    assert.ok(learnStart.steps.length > 0)
+    const slugs = new Set(lessons.map(l => l.slug))
+    for (const s of learnStart.steps) assert.ok(slugs.has(s.lessonSlug), `${s.lessonSlug} 不存在`)
+  })
+  test('首頁標 verified 時一定有 https 的加入連結', () => {
+    if (learnHome.status === 'verified') {
+      assert.match(learnHome.joinUrl ?? '', /^https:\/\//)
+    }
+  })
+  test('標 verified 的課一定有內文或影片', () => {
+    for (const l of lessons.filter(l => l.status === 'verified')) {
+      assert.ok((l.body && l.body.length > 0) || l.video, `${l.slug} 是 verified 卻沒有內容`)
+    }
+  })
+})
