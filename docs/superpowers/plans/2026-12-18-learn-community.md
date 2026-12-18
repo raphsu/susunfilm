@@ -154,7 +154,7 @@ git commit -m "學習區：路由清單接上 sitemap 與預先渲染"
 - [ ] **Step 9: Commit**
 
 ```bash
-git add src site 2>/dev/null; git add src/pages src/components src/lib src/App.tsx src/content/site.ts
+git add src/pages src/components src/lib src/App.tsx src/content/site.ts
 git commit -m "學習區：首頁、新手起點頁、單課頁與導覽列（草稿不公開）"
 ```
 
