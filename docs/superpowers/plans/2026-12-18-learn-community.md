@@ -41,7 +41,7 @@
 
 **Interfaces:**
 - Produces（`src/content/learn.ts` 先建立這些型別，Task 2 填資料）:
-  - `type TrackId = 'photo' | 'edit'`
+  - `type TrackId = 'photo' | 'edit' | 'ai-edit'`
   - `type Track = { id: TrackId; zh: string; en: string; lead: string }`
   - `type Lesson = { id: string; slug: string; track: TrackId; order: number; title: string; excerpt: string; body?: string[]; video?: { vimeoId: string; title: string }; status: Status }`
   - `type StartStep = { lessonSlug: string; note: string }`
@@ -94,10 +94,11 @@ git commit -m "學習區：可見性與路由的純邏輯，附測試"
   - 每個 `status === 'verified'` 的課程，`body` 有內容或有 `video`
 - [ ] **Step 2: 跑測試**：目前資料為空，應全部通過（這些是守門測試，之後改資料才會擋）。
 - [ ] **Step 3: 填入初稿資料。**
-  - `learnTracks`：`photo`（攝影入門，`PHOTO`）、`edit`（剪輯入門，`EDIT`，lead 註明用 Edits 教學）
+  - `learnTracks`：`photo`（攝影入門，`PHOTO`）、`edit`（剪輯入門，`EDIT`，lead 註明用 Edits 教學）、`ai-edit`（AI 剪輯入門，`AI EDIT`，lead 註明需要 Apple 晶片 Mac 與終端機）
   - `lessons`，全部 draft，無 `body`、無 `video`，`excerpt` 各一句描述主題：
     - photo：`exposure-basics` 曝光三要素、`composition` 構圖、`reading-light` 看光、`phone-shooting` 手機也能拍好
     - edit：`organize-footage` 素材整理、`rough-cut` 粗剪、`rhythm-and-music` 節奏與配樂、`color` 調色、`export` 輸出
+    - ai-edit：`ai-edits-overview` 認識 Edits 桌機版、`ai-edits-server` 打開自動化伺服器、`ai-edits-connect-claude` 把 Claude 接上 Edits、`ai-edits-open-project` 打開專案解鎖工具、`ai-edits-first-cut` 第一次請 AI 剪一支片、`ai-edits-adjust` 事後調整
   - `learnHome`：title「生活影像共學社群」，lead 一句邀請語，`intro` 兩段說明（一起學、一起看素材），不寫具體日期與頻率，不設 `joinUrl`
   - `learnStart`：title「從這裡開始」，steps 依序列出每條路徑的第一課與後續課，`note` 一句話
 - [ ] **Step 4: 再跑測試**：`npm test`，預期 pass。另跑 `npx tsc -b`，預期無錯。
@@ -168,7 +169,7 @@ git commit -m "學習區：首頁、新手起點頁、單課頁與導覽列（�
 **Interfaces:**
 - Consumes: 全部前面的任務。
 
-- [ ] **Step 1: 寫 `docs/LEARN-CURRICULUM.md`**，包含：兩條路徑的課程表；每一課一個「需要蘇珊提供」清單（要講的重點、示範素材、Edits 的實際操作或截圖、影片的 Vimeo ID）；上線前必填（`joinUrl`、「一起看素材」的進行方式）；放行步驟（逐課把 `status` 改成 `verified`，最後改 `learnHome` 與 `learnStart`）。
+- [ ] **Step 1: 寫 `docs/LEARN-CURRICULUM.md`**，包含：三條路徑的課程表；每一課一個「需要蘇珊提供」清單（要講的重點、示範素材、Edits 的實際操作或截圖、影片的 Vimeo ID）；上線前必填（`joinUrl`、「一起看素材」的進行方式）；放行步驟（逐課把 `status` 改成 `verified`，最後改 `learnHome` 與 `learnStart`）。
 - [ ] **Step 2: 用暫時修改驗證放行後的輸出**（不 commit）：把 `learnHome.status`、`learnStart.status` 與第一課改成 `verified`，補上 `joinUrl: 'https://example.com/join'` 與該課一段 `body`，然後 `npm run build`。預期：`dist/learn.html`、`dist/learn/start.html`、`dist/learn/exposure-basics.html` 存在，`dist/sitemap.xml`（或 `public/sitemap.xml`）含這三個網址，且 `dist/learn/composition.html` 不存在；`grep -c "學習" dist/index.html` 大於 0（導覽列出現）。
 - [ ] **Step 3: 還原暫時修改**：`git checkout src/content/learn.ts public/sitemap.xml public/robots.txt`，再跑 `npm test && npm run build`，預期通過且 `ls dist | grep -c learn` 為 `0`。
 - [ ] **Step 4: Commit 並推送**
